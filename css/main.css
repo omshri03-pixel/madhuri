@@ -355,10 +355,10 @@ button {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #14100c;
-  background: linear-gradient(135deg, #14100c 0%, #3d2c1d 45%, #8f6032 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #14100c;
   line-height: 1.12;
   filter: none;
 }
