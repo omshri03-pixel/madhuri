@@ -737,84 +737,56 @@ button {
   transition: stroke 0.3s, transform 0.3s;
 }
 
-/* Shared PROPER Glassmorphism / Liquid Crystal Effect on Social Cards */
+/* Clean, Rich, Crisp Social Cards (No Harsh Streaks / No Milky Haze) */
 .hub-social-matrix .tile {
-  border-radius: 20px;
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  border: 1.25px solid rgba(255, 255, 255, 0.72);
-  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.24);
+  border-radius: 18px;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.22);
   overflow: hidden;
   position: relative;
 }
 
-/* Crisp glass lens specular highlight & top reflection arc */
 .hub-social-matrix .tile::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    linear-gradient(
-      175deg,
-      rgba(255, 255, 255, 0.52) 0%,
-      rgba(255, 255, 255, 0.16) 28%,
-      rgba(255, 255, 255, 0.02) 48%,
-      transparent 49%
-    ),
-    linear-gradient(
-      115deg,
-      transparent 22%,
-      rgba(255, 255, 255, 0.34) 34%,
-      rgba(255, 255, 255, 0.08) 40%,
-      transparent 50%
-    );
+  content: none;
 }
 
 .hub-social-matrix .tile .social-tile-icon {
-  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.24));
+  filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.22));
 }
 
 .hub-social-matrix .tile .tile-scrim {
-  background:
-    radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.14) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 .hub-social-matrix .tile .tile-arrow {
-  background: rgba(255, 255, 255, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    0 6px 16px rgba(15, 23, 42, 0.16),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    0 4px 12px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-/* Instagram Showcase Tile (Translucent Frosted Glass) */
+/* Instagram Showcase Tile */
 .tile.instagram {
-  background: linear-gradient(135deg, rgba(254, 218, 117, 0.72) 0%, rgba(250, 126, 30, 0.68) 28%, rgba(214, 41, 118, 0.70) 62%, rgba(150, 47, 191, 0.70) 85%, rgba(79, 91, 213, 0.72) 100%);
+  background: linear-gradient(135deg, rgba(247, 190, 74, 0.94) 0%, rgba(245, 110, 32, 0.93) 30%, rgba(214, 41, 118, 0.93) 62%, rgba(140, 42, 186, 0.94) 85%, rgba(76, 84, 210, 0.95) 100%);
   box-shadow:
-    0 18px 36px -12px rgba(214, 41, 118, 0.34),
-    0 4px 14px -4px rgba(250, 126, 30, 0.22),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.75),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.22);
+    0 14px 28px -10px rgba(214, 41, 118, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 .tile.instagram .tile-kicker {
-  color: #fff8e1;
+  color: #fff6d8;
 }
 
 .tile.instagram:hover {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 24px 48px -12px rgba(214, 41, 118, 0.44),
-    0 8px 20px -6px rgba(250, 126, 30, 0.28),
-    inset 0 2px 2px rgba(255, 255, 255, 0.88),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.30);
+    0 20px 38px -10px rgba(214, 41, 118, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .social-tile-icon {
@@ -823,95 +795,81 @@ button {
   margin-bottom: 4px;
 }
 
-/* YouTube Showcase Tile (Translucent Frosted Glass) */
+/* YouTube Showcase Tile */
 .tile.youtube {
-  background: linear-gradient(135deg, rgba(255, 94, 94, 0.74) 0%, rgba(230, 33, 23, 0.72) 48%, rgba(179, 18, 23, 0.76) 100%);
+  background: linear-gradient(135deg, rgba(245, 66, 66, 0.94) 0%, rgba(220, 26, 20, 0.94) 50%, rgba(168, 16, 20, 0.95) 100%);
   box-shadow:
-    0 18px 36px -12px rgba(230, 33, 23, 0.34),
-    0 4px 14px -4px rgba(179, 18, 23, 0.20),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.72),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.20);
+    0 14px 28px -10px rgba(220, 26, 20, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .tile.youtube .tile-kicker {
-  color: #ffe8e8;
+  color: #ffe2e2;
 }
 
 .tile.youtube:hover {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 24px 48px -12px rgba(230, 33, 23, 0.44),
-    0 8px 20px -6px rgba(179, 18, 23, 0.26),
-    inset 0 2px 2px rgba(255, 255, 255, 0.86),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.28);
+    0 20px 38px -10px rgba(220, 26, 20, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
 }
 
-/* Facebook Showcase Tile (Translucent Frosted Glass) */
+/* Facebook Showcase Tile */
 .tile.facebook {
-  background: linear-gradient(135deg, rgba(75, 148, 255, 0.74) 0%, rgba(24, 119, 242, 0.72) 48%, rgba(15, 82, 186, 0.76) 100%);
+  background: linear-gradient(135deg, rgba(56, 134, 248, 0.94) 0%, rgba(24, 119, 242, 0.94) 48%, rgba(13, 76, 178, 0.95) 100%);
   box-shadow:
-    0 18px 36px -12px rgba(24, 119, 242, 0.34),
-    0 4px 14px -4px rgba(15, 82, 186, 0.20),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.74),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.22);
+    0 14px 28px -10px rgba(24, 119, 242, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .tile.facebook .tile-kicker {
-  color: #e3f0ff;
+  color: #dcebff;
 }
 
 .tile.facebook:hover {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 24px 48px -12px rgba(24, 119, 242, 0.44),
-    0 8px 20px -6px rgba(15, 82, 186, 0.26),
-    inset 0 2px 2px rgba(255, 255, 255, 0.88),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.30);
+    0 20px 38px -10px rgba(24, 119, 242, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* Threads Showcase Tile (Translucent Smoked Glass) */
+/* Threads Showcase Tile */
 .tile.threads {
-  background: linear-gradient(135deg, rgba(92, 99, 112, 0.68) 0%, rgba(55, 60, 71, 0.72) 52%, rgba(35, 39, 47, 0.76) 100%);
+  background: linear-gradient(135deg, rgba(72, 78, 90, 0.94) 0%, rgba(44, 48, 58, 0.94) 52%, rgba(24, 27, 34, 0.96) 100%);
   box-shadow:
-    0 18px 36px -12px rgba(35, 39, 47, 0.28),
-    0 4px 14px -4px rgba(55, 60, 71, 0.16),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.66),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.18);
+    0 14px 28px -10px rgba(24, 27, 34, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 .tile.threads .tile-kicker {
-  color: #f1f5f9;
+  color: #e8edf3;
 }
 
 .tile.threads:hover {
-  border-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.68);
   box-shadow:
-    0 24px 48px -12px rgba(35, 39, 47, 0.38),
-    inset 0 2px 2px rgba(255, 255, 255, 0.82),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.26);
+    0 20px 38px -10px rgba(24, 27, 34, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-/* Google Profile Showcase Tile (Translucent Frosted Glass) */
+/* Google Profile Showcase Tile */
 .tile.google-profile {
-  background: linear-gradient(130deg, rgba(66, 133, 244, 0.72) 0%, rgba(59, 122, 224, 0.68) 36%, rgba(234, 154, 35, 0.70) 76%, rgba(251, 188, 5, 0.72) 100%);
+  background: linear-gradient(130deg, rgba(58, 128, 244, 0.94) 0%, rgba(50, 112, 220, 0.93) 38%, rgba(228, 146, 26, 0.93) 76%, rgba(245, 180, 12, 0.94) 100%);
   box-shadow:
-    0 18px 36px -12px rgba(66, 133, 244, 0.30),
-    0 4px 16px -4px rgba(234, 154, 35, 0.24),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.75),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.22);
+    0 14px 28px -10px rgba(58, 128, 244, 0.32),
+    0 4px 12px -4px rgba(228, 146, 26, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46);
 }
 
 .tile.google-profile .tile-kicker {
-  color: #fff8de;
+  color: #fff6d6;
 }
 
 .tile.google-profile:hover {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 24px 48px -12px rgba(66, 133, 244, 0.40),
-    0 8px 20px -6px rgba(234, 154, 35, 0.30),
-    inset 0 2px 2px rgba(255, 255, 255, 0.88),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.30);
+    0 20px 38px -10px rgba(58, 128, 244, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Hub Unified Cards Grid */
@@ -2569,65 +2527,65 @@ button {
     font-size: 13.5px !important;
   }
 
-  /* Bright, Luminous Translucent Glass Social Cards on Mobile Screens */
+  /* Clean, Rich, Crisp Social Cards on Mobile Screens */
   .tile.facebook {
-    background: linear-gradient(135deg, rgba(75, 148, 255, 0.74) 0%, rgba(24, 119, 242, 0.72) 48%, rgba(15, 82, 186, 0.76) 100%) !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.72) !important;
-    box-shadow: 0 14px 28px -10px rgba(24, 119, 242, 0.34), inset 0 2px 1.5px rgba(255, 255, 255, 0.74) !important;
+    background: linear-gradient(135deg, rgba(56, 134, 248, 0.94) 0%, rgba(24, 119, 242, 0.94) 48%, rgba(13, 76, 178, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 24px -8px rgba(24, 119, 242, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
   }
   .tile.facebook .tile-scrim {
-    background: radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%) !important;
   }
   .tile.facebook .tile-kicker {
-    color: #e3f0ff !important;
+    color: #dcebff !important;
   }
 
   .tile.instagram {
-    background: linear-gradient(135deg, rgba(254, 218, 117, 0.72) 0%, rgba(250, 126, 30, 0.68) 28%, rgba(214, 41, 118, 0.70) 62%, rgba(150, 47, 191, 0.70) 85%, rgba(79, 91, 213, 0.72) 100%) !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.72) !important;
-    box-shadow: 0 14px 28px -10px rgba(214, 41, 118, 0.34), inset 0 2px 1.5px rgba(255, 255, 255, 0.75) !important;
+    background: linear-gradient(135deg, rgba(247, 190, 74, 0.94) 0%, rgba(245, 110, 32, 0.93) 30%, rgba(214, 41, 118, 0.93) 62%, rgba(140, 42, 186, 0.94) 85%, rgba(76, 84, 210, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 24px -8px rgba(214, 41, 118, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
   }
   .tile.instagram .tile-scrim {
-    background: radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%) !important;
   }
   .tile.instagram .tile-kicker {
-    color: #fff8e1 !important;
+    color: #fff6d8 !important;
   }
 
   .tile.youtube {
-    background: linear-gradient(135deg, rgba(255, 94, 94, 0.74) 0%, rgba(230, 33, 23, 0.72) 48%, rgba(179, 18, 23, 0.76) 100%) !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.72) !important;
-    box-shadow: 0 14px 28px -10px rgba(230, 33, 23, 0.34), inset 0 2px 1.5px rgba(255, 255, 255, 0.72) !important;
+    background: linear-gradient(135deg, rgba(245, 66, 66, 0.94) 0%, rgba(220, 26, 20, 0.94) 50%, rgba(168, 16, 20, 0.95) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 24px -8px rgba(220, 26, 20, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
   }
   .tile.youtube .tile-scrim {
-    background: radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%) !important;
   }
   .tile.youtube .tile-kicker {
-    color: #ffe8e8 !important;
+    color: #ffe2e2 !important;
   }
 
   .tile.threads {
-    background: linear-gradient(135deg, rgba(92, 99, 112, 0.68) 0%, rgba(55, 60, 71, 0.72) 52%, rgba(35, 39, 47, 0.76) 100%) !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.68) !important;
-    box-shadow: 0 14px 28px -10px rgba(35, 39, 47, 0.28), inset 0 2px 1.5px rgba(255, 255, 255, 0.66) !important;
+    background: linear-gradient(135deg, rgba(72, 78, 90, 0.94) 0%, rgba(44, 48, 58, 0.94) 52%, rgba(24, 27, 34, 0.96) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    box-shadow: 0 12px 24px -8px rgba(24, 27, 34, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
   }
   .tile.threads .tile-scrim {
-    background: radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%) !important;
   }
   .tile.threads .tile-kicker {
-    color: #f1f5f9 !important;
+    color: #e8edf3 !important;
   }
 
   .tile.google-profile {
-    background: linear-gradient(130deg, rgba(66, 133, 244, 0.72) 0%, rgba(59, 122, 224, 0.68) 36%, rgba(234, 154, 35, 0.70) 76%, rgba(251, 188, 5, 0.72) 100%) !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.72) !important;
-    box-shadow: 0 14px 28px -10px rgba(66, 133, 244, 0.30), inset 0 2px 1.5px rgba(255, 255, 255, 0.75) !important;
+    background: linear-gradient(130deg, rgba(58, 128, 244, 0.94) 0%, rgba(50, 112, 220, 0.93) 38%, rgba(228, 146, 26, 0.93) 76%, rgba(245, 180, 12, 0.94) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 24px -8px rgba(58, 128, 244, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
   }
   .tile.google-profile .tile-scrim {
-    background: radial-gradient(ellipse 85% 50% at 15% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%) !important;
   }
   .tile.google-profile .tile-kicker {
-    color: #fff8de !important;
+    color: #fff6d6 !important;
   }
 
   .tile:active {
