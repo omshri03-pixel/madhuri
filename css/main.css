@@ -39,14 +39,52 @@ html {
 }
 
 body {
-  background: #ffffff;
-  background-image: none;
+  background: linear-gradient(160deg, #ffffff 0%, #f4fbff 38%, #eef7fc 68%, #fffdf8 100%);
+  background-attachment: fixed;
   color: #1a1612;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
   position: relative;
   overflow-x: hidden;
+}
+
+/* Water-like crystalline gloss sheen over white background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.72) 32%,
+      rgba(186, 232, 255, 0.28) 38%,
+      rgba(255, 255, 255, 0.85) 42%,
+      transparent 54%,
+      rgba(255, 245, 214, 0.22) 64%,
+      rgba(255, 255, 255, 0.65) 70%,
+      transparent 82%
+    );
+  transform: translate3d(-18%, -8%, 0) rotate(-4deg);
+  animation: waterShimmerSweep 11s ease-in-out infinite alternate;
+}
+
+@keyframes waterShimmerSweep {
+  0% {
+    transform: translate3d(-16%, -6%, 0) rotate(-4deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) rotate(2deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(18%, -4%, 0) rotate(-2deg);
+    opacity: 0.8;
+  }
 }
 
 ::selection {
@@ -72,54 +110,59 @@ button {
   display: none;
 }
 
-/* Ambient Liquid Glass Mesh Light Orbs */
+/* Ambient Liquid Glass Mesh Light Orbs (Water-like Glossy Caustics on White) */
 .liquid-ambient-canvas {
-  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 1;
 }
 
 .liquid-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(95px);
+  filter: blur(78px);
   will-change: transform, opacity;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
 }
 
 .orb-gold-top {
-  top: -15%;
-  left: 15%;
-  width: clamp(420px, 52vw, 750px);
-  height: clamp(420px, 52vw, 750px);
-  background: radial-gradient(circle, rgba(223, 183, 108, 0.28) 0%, rgba(184, 134, 11, 0.14) 45%, transparent 72%);
-  animation: floatLiquid1 16s infinite alternate;
+  top: -12%;
+  left: 10%;
+  width: clamp(420px, 54vw, 760px);
+  height: clamp(420px, 54vw, 760px);
+  background: radial-gradient(circle, rgba(165, 224, 255, 0.55) 0%, rgba(212, 240, 255, 0.28) 45%, transparent 72%);
+  animation: floatLiquid1 14s infinite alternate;
 }
 
 .orb-amber-right {
-  top: 30%;
-  right: -12%;
-  width: clamp(380px, 46vw, 680px);
-  height: clamp(380px, 46vw, 680px);
-  background: radial-gradient(circle, rgba(210, 115, 40, 0.22) 0%, rgba(150, 70, 20, 0.10) 50%, transparent 72%);
-  animation: floatLiquid2 20s infinite alternate;
+  top: 24%;
+  right: -10%;
+  width: clamp(380px, 48vw, 680px);
+  height: clamp(380px, 48vw, 680px);
+  background: radial-gradient(circle, rgba(255, 232, 185, 0.42) 0%, rgba(255, 246, 224, 0.22) 50%, transparent 72%);
+  animation: floatLiquid2 18s infinite alternate;
 }
 
 .orb-sapphire-left {
-  top: 55%;
-  left: -14%;
-  width: clamp(420px, 50vw, 720px);
-  height: clamp(420px, 50vw, 720px);
-  background: radial-gradient(circle, rgba(45, 105, 195, 0.22) 0%, rgba(18, 55, 130, 0.09) 50%, transparent 72%);
-  animation: floatLiquid3 24s infinite alternate;
+  top: 50%;
+  left: -12%;
+  width: clamp(420px, 52vw, 720px);
+  height: clamp(420px, 52vw, 720px);
+  background: radial-gradient(circle, rgba(135, 212, 255, 0.42) 0%, rgba(200, 238, 255, 0.2) 50%, transparent 72%);
+  animation: floatLiquid3 20s infinite alternate;
 }
 
 .orb-bronze-center {
-  bottom: -15%;
-  right: 20%;
-  width: clamp(440px, 55vw, 800px);
-  height: clamp(440px, 55vw, 800px);
-  background: radial-gradient(circle, rgba(217, 173, 109, 0.22) 0%, rgba(170, 95, 30, 0.08) 50%, transparent 72%);
-  animation: floatLiquid1 22s infinite alternate-reverse;
+  bottom: -14%;
+  right: 16%;
+  width: clamp(440px, 56vw, 800px);
+  height: clamp(440px, 56vw, 800px);
+  background: radial-gradient(circle, rgba(186, 238, 246, 0.46) 0%, rgba(255, 244, 220, 0.22) 50%, transparent 72%);
+  animation: floatLiquid1 19s infinite alternate-reverse;
 }
 
 @keyframes floatLiquid1 {
@@ -344,10 +387,9 @@ button {
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   box-shadow: 
-    0 20px 45px -12px rgba(0, 0, 0, 0.8),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.6),
-    0 0 18px rgba(217, 173, 109, 0.05);
+    0 14px 32px -12px rgba(20, 50, 90, 0.16),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.12);
   opacity: 0;
   transform: translateY(18px);
   animation: rise 0.7s var(--ease) forwards;
@@ -633,10 +675,10 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(22, 17, 13, 0.55);
+  background: rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 16px rgba(15, 25, 45, 0.14), inset 0 1px 1.5px rgba(255, 255, 255, 0.65);
   transition: all 0.35s var(--ease);
 }
 
@@ -658,23 +700,23 @@ button {
   transition: stroke 0.3s, transform 0.3s;
 }
 
-/* Instagram Showcase Tile */
+/* Instagram Showcase Tile (Bright Luminous Glass) */
 .tile.instagram {
-  background: radial-gradient(circle at 15% 120%, #ffd77a 0%, #f9973a 20%, #e0542f 40%, #c22f7f 60%, #7c34ab 80%, #4a4bc9 100%);
-  border-color: rgba(224, 84, 47, 0.4);
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 85%, #4f5bd5 100%);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .tile.instagram .tile-scrim {
-  background: linear-gradient(105deg, rgba(12, 10, 8, 0.75) 0%, rgba(12, 10, 8, 0.35) 50%, rgba(12, 10, 8, 0.08) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.10) 100%);
 }
 
 .tile.instagram .tile-kicker {
-  color: #ffe9c7;
+  color: #fff7dc;
 }
 
 .tile.instagram:hover {
   border-color: #ff9f43;
-  box-shadow: 0 24px 50px -16px rgba(194, 47, 127, 0.45);
+  box-shadow: 0 22px 44px -14px rgba(214, 41, 118, 0.38);
 }
 
 .social-tile-icon {
@@ -683,80 +725,80 @@ button {
   margin-bottom: 4px;
 }
 
-/* YouTube Showcase Tile */
+/* YouTube Showcase Tile (Bright Luminous Glass) */
 .tile.youtube {
-  background: radial-gradient(circle at 15% 120%, #ff4b4b 0%, #cc0000 35%, #800000 70%, #200404 100%);
-  border-color: rgba(255, 0, 0, 0.35);
+  background: linear-gradient(135deg, #ff5e5e 0%, #e62117 48%, #b31217 100%);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .tile.youtube .tile-scrim {
-  background: linear-gradient(105deg, rgba(12, 10, 8, 0.82) 0%, rgba(12, 10, 8, 0.40) 50%, rgba(12, 10, 8, 0.1) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 .tile.youtube .tile-kicker {
-  color: #ffcccc;
+  color: #ffe2e2;
 }
 
 .tile.youtube:hover {
-  border-color: #ff5252;
-  box-shadow: 0 24px 50px -16px rgba(204, 0, 0, 0.5);
+  border-color: #ff6b6b;
+  box-shadow: 0 22px 44px -14px rgba(230, 33, 23, 0.38);
 }
 
-/* Facebook Showcase Tile */
+/* Facebook Showcase Tile (Bright Luminous Glass) */
 .tile.facebook {
-  background: radial-gradient(circle at 15% 120%, #2e71e6 0%, #1552bd 40%, #0d3780 75%, #081a3d 100%);
-  border-color: rgba(46, 113, 230, 0.35);
+  background: linear-gradient(135deg, #4b94ff 0%, #1877f2 48%, #0f52ba 100%);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .tile.facebook .tile-scrim {
-  background: linear-gradient(105deg, rgba(8, 14, 25, 0.85) 0%, rgba(8, 14, 25, 0.45) 50%, rgba(8, 14, 25, 0.1) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 .tile.facebook .tile-kicker {
-  color: #cce0ff;
+  color: #dcebff;
 }
 
 .tile.facebook:hover {
-  border-color: #4c8bf5;
-  box-shadow: 0 24px 50px -16px rgba(24, 80, 181, 0.55);
+  border-color: #60a5fa;
+  box-shadow: 0 22px 44px -14px rgba(24, 119, 242, 0.38);
 }
 
-/* Threads Showcase Tile */
+/* Threads Showcase Tile (Light Clean Slate Glass) */
 .tile.threads {
-  background: radial-gradient(circle at 15% 120%, #3a3a3a 0%, #1c1c1c 40%, #101010 75%, #050505 100%);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #5c6370 0%, #373c47 52%, #23272f 100%);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .tile.threads .tile-scrim {
-  background: linear-gradient(105deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.45) 50%, rgba(8, 8, 8, 0.1) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.10) 100%);
 }
 
 .tile.threads .tile-kicker {
-  color: #e2e8f0;
+  color: #eef2f7;
 }
 
 .tile.threads:hover {
-  border-color: #ffffff;
-  box-shadow: 0 24px 50px -16px rgba(255, 255, 255, 0.3);
+  border-color: #94a3b8;
+  box-shadow: 0 22px 44px -14px rgba(55, 60, 71, 0.32);
 }
 
-/* Google Profile Showcase Tile */
+/* Google Profile Showcase Tile (Bright Luminous Glass) */
 .tile.google-profile {
-  background: radial-gradient(circle at 20% 120%, #e6a338 0%, #a66a1e 35%, #1f5080 70%, #0c233d 100%);
-  border-color: rgba(230, 163, 56, 0.35);
+  background: linear-gradient(130deg, #4285f4 0%, #3b7ae0 36%, #ea9a23 76%, #fbbc05 100%);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .tile.google-profile .tile-scrim {
-  background: linear-gradient(105deg, rgba(12, 16, 22, 0.82) 0%, rgba(12, 16, 22, 0.40) 50%, rgba(12, 16, 22, 0.1) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.10) 100%);
 }
 
 .tile.google-profile .tile-kicker {
-  color: #ffe6bd;
+  color: #fff6d6;
 }
 
 .tile.google-profile:hover {
-  border-color: #f5b942;
-  box-shadow: 0 24px 50px -16px rgba(230, 163, 56, 0.45);
+  border-color: #fbbc05;
+  box-shadow: 0 22px 44px -14px rgba(66, 133, 244, 0.35);
 }
 
 /* Hub Unified Cards Grid */
@@ -2287,7 +2329,7 @@ button {
     left: 5% !important;
     width: 310px !important;
     height: 310px !important;
-    background: radial-gradient(circle, rgba(223, 183, 108, 0.45) 0%, rgba(184, 134, 11, 0.22) 50%, transparent 75%) !important;
+    background: radial-gradient(circle, rgba(165, 224, 255, 0.55) 0%, rgba(212, 240, 255, 0.28) 50%, transparent 75%) !important;
   }
 
   .orb-amber-right {
@@ -2295,7 +2337,7 @@ button {
     right: -12% !important;
     width: 270px !important;
     height: 270px !important;
-    background: radial-gradient(circle, rgba(210, 115, 40, 0.38) 0%, rgba(150, 70, 20, 0.18) 50%, transparent 75%) !important;
+    background: radial-gradient(circle, rgba(255, 232, 185, 0.42) 0%, rgba(255, 246, 224, 0.22) 50%, transparent 75%) !important;
   }
 
   .orb-sapphire-left {
@@ -2303,7 +2345,7 @@ button {
     left: -12% !important;
     width: 280px !important;
     height: 280px !important;
-    background: radial-gradient(circle, rgba(45, 105, 195, 0.35) 0%, rgba(18, 55, 130, 0.16) 50%, transparent 75%) !important;
+    background: radial-gradient(circle, rgba(135, 212, 255, 0.42) 0%, rgba(200, 238, 255, 0.2) 50%, transparent 75%) !important;
   }
 
   .orb-bronze-center {
@@ -2311,7 +2353,7 @@ button {
     right: 4% !important;
     width: 290px !important;
     height: 290px !important;
-    background: radial-gradient(circle, rgba(217, 173, 109, 0.34) 0%, rgba(170, 95, 30, 0.15) 50%, transparent 75%) !important;
+    background: radial-gradient(circle, rgba(186, 238, 246, 0.46) 0%, rgba(255, 244, 220, 0.22) 50%, transparent 75%) !important;
   }
 
   /* 3 Masterpiece Showcase Cards: Properly BADE (large, tall & spacious) with full clear imagery */
@@ -2414,65 +2456,65 @@ button {
     font-size: 13.5px !important;
   }
 
-  /* Vibrant, Luminous Jewel-Tone Social Cards on Mobile Screens */
+  /* Bright, Luminous Social Cards on Mobile Screens */
   .tile.facebook {
-    background: radial-gradient(circle at 10% 120%, #2563eb 0%, #1d4ed8 35%, #1e40af 70%, #0f172a 100%) !important;
-    border: 1px solid rgba(96, 165, 250, 0.5) !important;
-    box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+    background: linear-gradient(135deg, #4b94ff 0%, #1877f2 48%, #0f52ba 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 12px 24px -8px rgba(24, 119, 242, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
   }
   .tile.facebook .tile-scrim {
-    background: linear-gradient(120deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.05) 100%) !important;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.08) 100%) !important;
   }
   .tile.facebook .tile-kicker {
-    color: #bfdbfe !important;
+    color: #dcebff !important;
   }
 
   .tile.instagram {
-    background: radial-gradient(circle at 15% 125%, #facc15 0%, #fb923c 22%, #f43f5e 46%, #c026d3 72%, #4f46e5 100%) !important;
-    border: 1px solid rgba(251, 146, 60, 0.6) !important;
-    box-shadow: 0 10px 24px -6px rgba(192, 38, 211, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+    background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 85%, #4f5bd5 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow: 0 12px 24px -8px rgba(214, 41, 118, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
   }
   .tile.instagram .tile-scrim {
-    background: linear-gradient(120deg, rgba(20, 10, 25, 0.35) 0%, rgba(20, 10, 25, 0.05) 100%) !important;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.08) 100%) !important;
   }
   .tile.instagram .tile-kicker {
-    color: #fef08a !important;
+    color: #fff7dc !important;
   }
 
   .tile.youtube {
-    background: radial-gradient(circle at 10% 120%, #ef4444 0%, #dc2626 35%, #991b1b 70%, #200404 100%) !important;
-    border: 1px solid rgba(248, 113, 113, 0.55) !important;
-    box-shadow: 0 10px 24px -6px rgba(220, 38, 38, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+    background: linear-gradient(135deg, #ff5e5e 0%, #e62117 48%, #b31217 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 12px 24px -8px rgba(230, 33, 23, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
   }
   .tile.youtube .tile-scrim {
-    background: linear-gradient(120deg, rgba(32, 4, 4, 0.35) 0%, rgba(32, 4, 4, 0.05) 100%) !important;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.08) 100%) !important;
   }
   .tile.youtube .tile-kicker {
-    color: #fca5a5 !important;
+    color: #ffe2e2 !important;
   }
 
   .tile.threads {
-    background: radial-gradient(circle at 15% 120%, #3f3f46 0%, #27272a 35%, #18181b 70%, #09090b 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.6), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+    background: linear-gradient(135deg, #5c6370 0%, #373c47 52%, #23272f 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 24px -8px rgba(55, 60, 71, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
   }
   .tile.threads .tile-scrim {
-    background: linear-gradient(120deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.05) 100%) !important;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.08) 100%) !important;
   }
   .tile.threads .tile-kicker {
-    color: #e4e4e7 !important;
+    color: #eef2f7 !important;
   }
 
   .tile.google-profile {
-    background: radial-gradient(circle at 15% 120%, #f59e0b 0%, #b45309 30%, #1d4ed8 72%, #091e3a 100%) !important;
-    border: 1px solid rgba(251, 191, 36, 0.55) !important;
-    box-shadow: 0 10px 24px -6px rgba(217, 119, 6, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+    background: linear-gradient(130deg, #4285f4 0%, #3b7ae0 36%, #ea9a23 76%, #fbbc05 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 12px 24px -8px rgba(66, 133, 244, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
   }
   .tile.google-profile .tile-scrim {
-    background: linear-gradient(120deg, rgba(9, 30, 58, 0.35) 0%, rgba(9, 30, 58, 0.05) 100%) !important;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.08) 100%) !important;
   }
   .tile.google-profile .tile-kicker {
-    color: #fde68a !important;
+    color: #fff6d6 !important;
   }
 
   .tile:active {
