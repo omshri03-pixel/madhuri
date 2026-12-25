@@ -239,12 +239,15 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  background: rgba(179, 129, 79, 0.10);
-  border: 1px solid rgba(179, 129, 79, 0.35);
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(179, 129, 79, 0.32);
   border-radius: 100px;
   color: #8a6128;
   font-weight: 600;
+  box-shadow: 0 4px 12px rgba(20, 40, 70, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .topbar-badge svg {
@@ -262,20 +265,24 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 5px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(12, 11, 9, 0.18);
-  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #2e261d;
   font-size: 10.5px;
   letter-spacing: 0.12em;
+  box-shadow: 0 4px 12px rgba(20, 40, 70, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition: all 0.3s var(--ease);
 }
 
 .topbar-btn:hover {
   color: #8f6032;
-  border-color: #8f6032;
-  background: rgba(179, 129, 79, 0.08);
+  border-color: rgba(143, 96, 50, 0.45);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(143, 96, 50, 0.14), inset 0 1px 0 #ffffff;
   transform: translateY(-1px);
 }
 
@@ -304,10 +311,13 @@ button {
   width: clamp(74px, 14vw, 105px);
   height: clamp(74px, 14vw, 105px);
   flex: 0 0 auto;
-  border-radius: 18px;
-  background: radial-gradient(circle at center, #241c14 0%, #120e0a 100%);
-  border: 1px solid rgba(217, 173, 109, 0.45);
-  box-shadow: 0 0 28px rgba(217, 173, 109, 0.28), 0 8px 20px rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  background: radial-gradient(circle at 30% 20%, #2b2218 0%, #140f0a 100%);
+  border: 1px solid rgba(217, 173, 109, 0.55);
+  box-shadow:
+    0 12px 26px -8px rgba(28, 20, 12, 0.28),
+    0 4px 12px rgba(217, 173, 109, 0.22),
+    inset 0 1px 1px rgba(255, 240, 210, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,8 +327,11 @@ button {
 }
 
 .hub-brand-crest-wrap:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 36px rgba(217, 173, 109, 0.45), 0 12px 26px rgba(0, 0, 0, 0.8);
+  transform: scale(1.035);
+  box-shadow:
+    0 16px 32px -8px rgba(28, 20, 12, 0.34),
+    0 0 24px rgba(217, 173, 109, 0.35),
+    inset 0 1px 1.5px rgba(255, 240, 210, 0.5);
 }
 
 .hub-brand-crest {
@@ -724,14 +737,31 @@ button {
   transition: stroke 0.3s, transform 0.3s;
 }
 
+/* Shared luxury glass polish on social cards */
+.hub-social-matrix .tile {
+  border-radius: 18px;
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.20);
+}
+
+.hub-social-matrix .tile .social-tile-icon {
+  filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.22));
+}
+
+.hub-social-matrix .tile .tile-scrim {
+  background:
+    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%);
+}
+
 /* Instagram Showcase Tile (Bright Luminous Glass) */
 .tile.instagram {
   background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 62%, #962fbf 85%, #4f5bd5 100%);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.tile.instagram .tile-scrim {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 14px 30px -10px rgba(214, 41, 118, 0.34),
+    0 4px 12px -4px rgba(250, 126, 30, 0.20),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.10);
 }
 
 .tile.instagram .tile-kicker {
@@ -739,8 +769,11 @@ button {
 }
 
 .tile.instagram:hover {
-  border-color: #ff9f43;
-  box-shadow: 0 22px 44px -14px rgba(214, 41, 118, 0.38);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 22px 44px -12px rgba(214, 41, 118, 0.44),
+    0 8px 18px -6px rgba(250, 126, 30, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72);
 }
 
 .social-tile-icon {
@@ -752,11 +785,12 @@ button {
 /* YouTube Showcase Tile (Bright Luminous Glass) */
 .tile.youtube {
   background: linear-gradient(135deg, #ff5e5e 0%, #e62117 48%, #b31217 100%);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.tile.youtube .tile-scrim {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.12) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 14px 30px -10px rgba(230, 33, 23, 0.34),
+    0 4px 12px -4px rgba(179, 18, 23, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.12);
 }
 
 .tile.youtube .tile-kicker {
@@ -764,18 +798,22 @@ button {
 }
 
 .tile.youtube:hover {
-  border-color: #ff6b6b;
-  box-shadow: 0 22px 44px -14px rgba(230, 33, 23, 0.38);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 22px 44px -12px rgba(230, 33, 23, 0.44),
+    0 8px 18px -6px rgba(179, 18, 23, 0.26),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68);
 }
 
 /* Facebook Showcase Tile (Bright Luminous Glass) */
 .tile.facebook {
   background: linear-gradient(135deg, #4b94ff 0%, #1877f2 48%, #0f52ba 100%);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.tile.facebook .tile-scrim {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.12) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 14px 30px -10px rgba(24, 119, 242, 0.34),
+    0 4px 12px -4px rgba(15, 82, 186, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.10);
 }
 
 .tile.facebook .tile-kicker {
@@ -783,18 +821,22 @@ button {
 }
 
 .tile.facebook:hover {
-  border-color: #60a5fa;
-  box-shadow: 0 22px 44px -14px rgba(24, 119, 242, 0.38);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 22px 44px -12px rgba(24, 119, 242, 0.44),
+    0 8px 18px -6px rgba(15, 82, 186, 0.26),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72);
 }
 
 /* Threads Showcase Tile (Light Clean Slate Glass) */
 .tile.threads {
   background: linear-gradient(135deg, #5c6370 0%, #373c47 52%, #23272f 100%);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.tile.threads .tile-scrim {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 14px 30px -10px rgba(35, 39, 47, 0.28),
+    0 4px 12px -4px rgba(55, 60, 71, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.14);
 }
 
 .tile.threads .tile-kicker {
@@ -802,18 +844,21 @@ button {
 }
 
 .tile.threads:hover {
-  border-color: #94a3b8;
-  box-shadow: 0 22px 44px -14px rgba(55, 60, 71, 0.32);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 22px 44px -12px rgba(35, 39, 47, 0.36),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62);
 }
 
 /* Google Profile Showcase Tile (Bright Luminous Glass) */
 .tile.google-profile {
   background: linear-gradient(130deg, #4285f4 0%, #3b7ae0 36%, #ea9a23 76%, #fbbc05 100%);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.tile.google-profile .tile-scrim {
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow:
+    0 14px 30px -10px rgba(66, 133, 244, 0.30),
+    0 4px 14px -4px rgba(234, 154, 35, 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.08);
 }
 
 .tile.google-profile .tile-kicker {
@@ -821,8 +866,11 @@ button {
 }
 
 .tile.google-profile:hover {
-  border-color: #fbbc05;
-  box-shadow: 0 22px 44px -14px rgba(66, 133, 244, 0.35);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 22px 44px -12px rgba(66, 133, 244, 0.40),
+    0 8px 18px -6px rgba(234, 154, 35, 0.30),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72);
 }
 
 /* Hub Unified Cards Grid */
