@@ -39,12 +39,9 @@ html {
 }
 
 body {
-  background: #080706;
-  background-image: 
-    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(217, 173, 109, 0.22), transparent 60%),
-    radial-gradient(circle 500px at 15% 45%, rgba(140, 88, 40, 0.12), transparent 70%),
-    radial-gradient(circle 600px at 85% 75%, rgba(45, 95, 170, 0.10), transparent 70%);
-  color: var(--ivory);
+  background: #ffffff;
+  background-image: none;
+  color: #1a1612;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
@@ -72,23 +69,12 @@ button {
 
 /* Film Grain Ambient Texture */
 .grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.032;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: none;
 }
 
 /* Ambient Liquid Glass Mesh Light Orbs */
 .liquid-ambient-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  opacity: 0.95;
+  display: none;
 }
 
 .liquid-orb {
@@ -173,11 +159,11 @@ button {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--line-subtle);
+  border-bottom: 1px solid rgba(12, 11, 9, 0.12);
   font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ivory-dim);
+  color: #4a4035;
   opacity: 0;
   animation: rise 0.8s var(--ease) 0.05s forwards;
 }
@@ -187,10 +173,10 @@ button {
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  background: rgba(217, 173, 109, 0.08);
-  border: 1px solid var(--line);
+  background: rgba(179, 129, 79, 0.10);
+  border: 1px solid rgba(179, 129, 79, 0.35);
   border-radius: 100px;
-  color: var(--gold);
+  color: #8a6128;
   font-weight: 600;
 }
 
@@ -211,18 +197,18 @@ button {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 100px;
-  border: 1px solid var(--line);
-  background: rgba(24, 19, 14, 0.6);
-  color: var(--ivory-dim);
+  border: 1px solid rgba(12, 11, 9, 0.18);
+  background: #ffffff;
+  color: #2e261d;
   font-size: 10.5px;
   letter-spacing: 0.12em;
   transition: all 0.3s var(--ease);
 }
 
 .topbar-btn:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: rgba(217, 173, 109, 0.12);
+  color: #8f6032;
+  border-color: #8f6032;
+  background: rgba(179, 129, 79, 0.08);
   transform: translateY(-1px);
 }
 
@@ -288,13 +274,13 @@ button {
   font-size: clamp(24px, 4.8vw, 38px);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ffffff 0%, #fff2dc 35%, #ffd488 75%, #dfb76c 100%);
+  color: #14100c;
+  background: linear-gradient(135deg, #14100c 0%, #3d2c1d 45%, #8f6032 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.12;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+  filter: none;
 }
 
 .hub-header .tagline {
@@ -302,11 +288,11 @@ button {
   font-size: clamp(11px, 1.8vw, 13.5px);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #dfb76c;
+  color: #8f6032;
   font-weight: 700;
   display: block;
   opacity: 1;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
 }
 
 .tagline-est {
@@ -1883,27 +1869,27 @@ button {
   font-size: clamp(10.5px, 1.4vw, 12px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ivory-dim);
+  color: #5a5046;
   opacity: 0;
   animation: rise 0.8s var(--ease) 0.65s forwards;
   line-height: 1.8;
 }
 
 .dev-credit-link {
-  color: var(--gold);
+  color: #8f6032;
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.08em;
   transition: all 0.3s var(--ease);
   display: inline-block;
-  border-bottom: 1px solid rgba(217, 173, 109, 0.45);
+  border-bottom: 1px solid rgba(143, 96, 50, 0.45);
   padding-bottom: 1px;
 }
 
 .dev-credit-link:hover {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
-  text-shadow: 0 0 12px rgba(217, 173, 109, 0.8);
+  color: #14100c;
+  border-bottom-color: #14100c;
+  text-shadow: none;
 }
 
 /* ==========================================================================
