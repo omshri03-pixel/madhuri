@@ -39,7 +39,7 @@ html {
 }
 
 body {
-  background: linear-gradient(160deg, #ffffff 0%, #f4fbff 38%, #eef7fc 68%, #fffdf8 100%);
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8ff 32%, #eaf3fb 64%, #f8f6ff 85%, #ffffff 100%);
   background-attachment: fixed;
   color: #1a1612;
   font-family: var(--font-sans);
@@ -49,41 +49,65 @@ body {
   overflow-x: hidden;
 }
 
-/* Water-like crystalline gloss sheen over white background */
+/* Layer 1: Frosted Glassmorphism Backdrop Sheet over white liquid orbs */
 body::before {
   content: '';
   position: fixed;
-  inset: -40%;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
   background:
     linear-gradient(
-      118deg,
-      transparent 18%,
-      rgba(255, 255, 255, 0.72) 32%,
-      rgba(186, 232, 255, 0.28) 38%,
-      rgba(255, 255, 255, 0.85) 42%,
-      transparent 54%,
-      rgba(255, 245, 214, 0.22) 64%,
-      rgba(255, 255, 255, 0.65) 70%,
-      transparent 82%
+      135deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(235, 246, 255, 0.28) 38%,
+      rgba(255, 255, 255, 0.52) 68%,
+      rgba(240, 244, 255, 0.32) 100%
     );
-  transform: translate3d(-18%, -8%, 0) rotate(-4deg);
-  animation: waterShimmerSweep 11s ease-in-out infinite alternate;
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 80px rgba(255, 255, 255, 0.65);
 }
 
-@keyframes waterShimmerSweep {
+/* Layer 2: Polished Mirror Specular Reflection Streaks */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -35%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.14) 24%,
+      rgba(255, 255, 255, 0.78) 29%,
+      rgba(210, 238, 255, 0.32) 32%,
+      rgba(255, 255, 255, 0.88) 34%,
+      transparent 40%,
+      transparent 56%,
+      rgba(255, 255, 255, 0.58) 61%,
+      rgba(255, 255, 255, 0.18) 64%,
+      transparent 71%
+    );
+  transform: translate3d(-12%, -6%, 0) rotate(-3deg);
+  animation: mirrorGlassSweep 12s ease-in-out infinite alternate;
+}
+
+@keyframes mirrorGlassSweep {
   0% {
-    transform: translate3d(-16%, -6%, 0) rotate(-4deg);
-    opacity: 0.75;
+    transform: translate3d(-14%, -5%, 0) rotate(-3deg);
+    opacity: 0.78;
   }
   50% {
-    transform: translate3d(8%, 4%, 0) rotate(2deg);
-    opacity: 0.95;
+    transform: translate3d(6%, 3%, 0) rotate(1.5deg);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(18%, -4%, 0) rotate(-2deg);
-    opacity: 0.8;
+    transform: translate3d(16%, -3%, 0) rotate(-1.5deg);
+    opacity: 0.82;
   }
 }
 
@@ -131,37 +155,37 @@ button {
 
 .orb-gold-top {
   top: -12%;
-  left: 10%;
-  width: clamp(420px, 54vw, 760px);
-  height: clamp(420px, 54vw, 760px);
-  background: radial-gradient(circle, rgba(165, 224, 255, 0.55) 0%, rgba(212, 240, 255, 0.28) 45%, transparent 72%);
+  left: 8%;
+  width: clamp(440px, 56vw, 780px);
+  height: clamp(440px, 56vw, 780px);
+  background: radial-gradient(circle, rgba(130, 206, 255, 0.65) 0%, rgba(196, 232, 255, 0.34) 45%, transparent 72%);
   animation: floatLiquid1 14s infinite alternate;
 }
 
 .orb-amber-right {
-  top: 24%;
+  top: 22%;
   right: -10%;
-  width: clamp(380px, 48vw, 680px);
-  height: clamp(380px, 48vw, 680px);
-  background: radial-gradient(circle, rgba(255, 232, 185, 0.42) 0%, rgba(255, 246, 224, 0.22) 50%, transparent 72%);
+  width: clamp(400px, 50vw, 700px);
+  height: clamp(400px, 50vw, 700px);
+  background: radial-gradient(circle, rgba(215, 200, 255, 0.48) 0%, rgba(255, 236, 198, 0.28) 50%, transparent 72%);
   animation: floatLiquid2 18s infinite alternate;
 }
 
 .orb-sapphire-left {
-  top: 50%;
+  top: 48%;
   left: -12%;
-  width: clamp(420px, 52vw, 720px);
-  height: clamp(420px, 52vw, 720px);
-  background: radial-gradient(circle, rgba(135, 212, 255, 0.42) 0%, rgba(200, 238, 255, 0.2) 50%, transparent 72%);
+  width: clamp(440px, 54vw, 740px);
+  height: clamp(440px, 54vw, 740px);
+  background: radial-gradient(circle, rgba(120, 212, 245, 0.56) 0%, rgba(195, 238, 255, 0.28) 50%, transparent 72%);
   animation: floatLiquid3 20s infinite alternate;
 }
 
 .orb-bronze-center {
   bottom: -14%;
-  right: 16%;
-  width: clamp(440px, 56vw, 800px);
-  height: clamp(440px, 56vw, 800px);
-  background: radial-gradient(circle, rgba(186, 238, 246, 0.46) 0%, rgba(255, 244, 220, 0.22) 50%, transparent 72%);
+  right: 14%;
+  width: clamp(460px, 58vw, 820px);
+  height: clamp(460px, 58vw, 820px);
+  background: radial-gradient(circle, rgba(175, 228, 255, 0.58) 0%, rgba(235, 220, 255, 0.28) 50%, transparent 72%);
   animation: floatLiquid1 19s infinite alternate-reverse;
 }
 
